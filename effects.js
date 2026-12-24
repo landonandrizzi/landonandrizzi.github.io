@@ -1,4 +1,4 @@
-// Scroll effects: the name blurs away, WORK comes into focus, covers slide up, contact details fade in.
+// Scroll effects: the photo dims slightly, the name blurs away, WORK comes into focus, covers slide up, contact details fade in.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('motion');
@@ -10,9 +10,16 @@
     return Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
   };
   const blur = (el, px) => { el.style.filter = px > .02 ? `blur(${px.toFixed(2)}px)` : 'none'; };
+  // The photo goes from 92% to 67% strength over the length of the opening section. Raise .67 for a subtler fade.
+  const photo = document.querySelector('.backdrop'), hero = document.querySelector('.hero');
+  const dim = () => {
+    const p = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
+    photo.style.setProperty('--photo', (.92 - p * (.92 - .67)).toFixed(3));
+  };
   let queued = false;
   const update = () => {
     queued = false;
+    if (photo && hero) dim();
     outs.forEach(el => blur(el, Math.max(0, seen(el) - .5) * 12));
     ins.forEach(el => blur(el, Math.max(0, .5 - seen(el)) * 50));
   };

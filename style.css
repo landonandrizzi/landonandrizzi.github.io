@@ -18,7 +18,7 @@ header svg{width:24px;height:24px}
 
 /* Home: the photo stays put while the page scrolls over it */
 .backdrop{position:fixed;inset:0 0 auto;height:120vh;z-index:-1;background:#031b23}
-.backdrop::before{content:"";position:absolute;inset:0;background:url(images/hero.jpg) center/cover;opacity:.92}
+.backdrop::before{content:"";position:absolute;inset:0;background:url(images/hero.jpg) center/cover;opacity:var(--photo,.92)}
 .hero{height:1309px;padding-top:615px;text-align:center;text-shadow:0 4px 5px rgba(0,0,0,.4)}
 .hero h1{font-weight:400;font-size:min(48px,4.7vw);line-height:57px;letter-spacing:.7em;white-space:nowrap}
 .hero p{font-weight:300;font-size:29px;line-height:46px;letter-spacing:.15em;margin-top:43px}
