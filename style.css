@@ -1,62 +1,87 @@
 @font-face{font-family:"Work Sans";src:url(fonts/work-sans.woff2) format("woff2");font-weight:100 600;font-display:swap}
-:root{--accent:#f59f76;--line:#5a5a5a}
+:root{--accent:#f59f76;--line:#616161}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;background:#000}
-body{color:#fff;font:200 16px/1.6 "Work Sans",Arial,sans-serif;min-height:100vh}
+body{color:#fff;font:200 16px/1.8 "Work Sans",Arial,sans-serif;min-height:100vh;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:inherit}
 img{display:block;max-width:100%}
 svg{fill:currentColor;display:block}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
 /* Top menu */
-header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:50px 3%}
-header nav,header .social{display:flex;gap:30px}
+header{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:48px 86px 0 79px;height:84px}
+header nav{display:flex;gap:30px}
+header .social{display:flex;gap:24px}
 header a{text-decoration:none;font-weight:500}
 header a:hover,header a[aria-current]{color:var(--accent)}
-header svg{width:26px;height:26px}
+header svg{width:24px;height:24px}
 
-/* Home */
-.backdrop{position:fixed;inset:0;z-index:-1;background:#000 url(images/hero.jpg) center/cover}
-.hero{height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3% 2vh;text-align:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
-.hero h1{display:flex;justify-content:space-between;font-weight:300;font-size:clamp(20px,4.7vw,84px);line-height:1.2}
-.hero p{font-size:clamp(17px,2.8vw,46px);letter-spacing:.1em;margin-top:4vh}
-.work{background:linear-gradient(rgba(20,21,24,.9),rgba(0,0,0,.8) 40%);padding:70px 2.6% 100px;scroll-margin-top:0}
-.work h2{text-align:center;font-weight:500;font-size:26px;letter-spacing:.3em;margin-bottom:48px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1500px;margin:auto}
-.grid img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:opacity .25s}
-.grid a:hover img{opacity:.7}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);margin:0 1.5%;border:1px solid var(--line);background:#000}
-.cards>div{padding:80px 12px 100px;text-align:center}
-.cards>div+div{border-left:1px solid var(--line)}
-.cards>div:nth-child(2){background:#101010}
-.cards svg{width:30px;height:30px;margin:0 auto 16px}
-.cards h2{font-weight:200;font-size:20px;margin-bottom:12px}
+/* Home: the photo stays put while the page scrolls over it */
+.backdrop{position:fixed;inset:0 0 auto;height:120vh;z-index:-1;background:#031b23}
+.backdrop::before{content:"";position:absolute;inset:0;background:url(images/hero.jpg) center/cover;opacity:.92}
+.hero{height:1309px;padding-top:615px;text-align:center;text-shadow:0 4px 5px rgba(0,0,0,.4)}
+.hero h1{font-weight:400;font-size:min(48px,4.7vw);line-height:57px;letter-spacing:.7em;white-space:nowrap}
+.hero p{font-weight:300;font-size:29px;line-height:46px;letter-spacing:.15em;margin-top:43px}
+.work{background:linear-gradient(rgba(34,35,40,.86),rgba(0,0,0,.86));padding:78px 20px 100px}
+.work h2{text-align:center;font:800 26px/31px Avenir,"Avenir Next","Work Sans",Arial,sans-serif;letter-spacing:.2em;margin-bottom:54px}
+
+/* Album covers, with credits on hover */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:955px;margin:auto}
+.item>*{display:block;position:relative;overflow:hidden;color:#fff;text-decoration:none}
+.item img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.credit{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:12px 30px;text-align:center;font-size:16px;line-height:1.4;background:rgba(3,27,35,.75);opacity:0;transform:scale(.9);transition:transform .4s ease,opacity .2s ease}
+.credit strong{font-weight:400;font-size:25px;line-height:31px}
+.item>:hover .credit,.item>:focus-visible .credit{opacity:1;transform:none}
+
+/* Contact boxes */
+.dim{background:rgba(0,0,0,.86)}
+.cards{display:grid}
+.cards{grid-template-columns:332fr 322fr 322fr;gap:1px;padding:1px;max-width:980px;margin:auto;background:var(--line)}
+.cards>div{padding:80px 12px 0;height:309px;text-align:center;background:#000}
+.cards>div:nth-child(2){background:#0e0e0e}
+.cards svg{width:29px;height:29px;margin:0 auto 24px}
+.cards h2{font-weight:200;font-size:20px;line-height:24px;margin-bottom:14px}
 .cards a{overflow-wrap:anywhere}
 
-/* Contact */
-.intro{padding:235px 6% 120px;text-align:center;background:linear-gradient(rgba(0,0,0,.25),#000 330px),url(images/hero.jpg) center top/max(1350px,200%) auto no-repeat}
-.intro h1{font-weight:200;font-size:64px;line-height:1.2}
-.intro p{font-size:19px;line-height:1.8;max-width:470px;margin:10px auto 0}
-.split{display:grid;grid-template-columns:1fr 1fr}
-.split img{width:100%;height:100%;min-height:560px;max-height:900px;object-fit:cover}
-.split>div{display:flex;flex-direction:column;justify-content:center;gap:56px;text-align:center;padding:60px 20px}
-.split h2{font-weight:300;font-size:32px;line-height:1.3}
-.split svg{width:44px;height:44px;margin:0 auto 8px}
-.split div a{color:var(--accent);font-size:20px;overflow-wrap:anywhere}
+/* Contact page */
+.intro{height:443px;padding:196px 6% 0;text-align:center;background:linear-gradient(transparent 110px,#000 289px),url(images/hero.jpg) center top/auto 1747px no-repeat}
+.intro h1{font-weight:200;font-size:56px;line-height:66px}
+.intro p{max-width:390px;margin:6px auto 0}
+.split{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:676px 556px;background:#000}
+.split>img{width:100%;height:100%;object-fit:cover}
+.split>div{display:flex;flex-direction:column;justify-content:center;gap:58px;text-align:center;padding:20px}
+.split h2{font-weight:300;font-size:28px;line-height:33px}
+.split svg{width:45px;height:45px;margin:0 auto 10px}
+.split div a{color:var(--accent);font-size:18px;overflow-wrap:anywhere;text-decoration:none}
+.split div a:hover{text-decoration:underline}
 
-footer{background:#000;text-align:center;font-size:14px;padding:32px 12px}
+footer{background:#000;text-align:center;font-size:14px;line-height:16px;padding:29px 12px 28px}
+.home footer{background:rgba(0,0,0,.86)}
 
+/* Scroll effects (effects.js switches these on) */
+.motion .item>*{transform:translateY(100px);transition:transform .6s cubic-bezier(.13,.78,.53,.92)}
+.motion .item.in>*{transform:none}
+.motion .fade{opacity:0;filter:blur(6px);transition:opacity .49s ease-in,filter .7s linear}
+.motion .fade.in{opacity:1;filter:none}
+
+/* Phones: --u is one unit of the original 320-wide phone layout */
 @media(max-width:700px){
-  header{padding:26px 5%}
+  :root{--u:min(100vw / 320,1.5px)}
+  header{height:auto;padding:26px 5%}
   header nav,header .social{gap:18px}
-  .backdrop{background-position:52% center}
-  .grid{grid-template-columns:1fr 1fr}
-  .cards,.split{grid-template-columns:1fr}
-  .cards>div{padding:44px 12px}
-  .cards>div+div{border-left:0;border-top:1px solid var(--line)}
-  .intro{padding:150px 6% 70px}
-  .intro h1{font-size:48px}
-  .split img{min-height:0;height:380px}
+  .backdrop{position:absolute;height:calc(711*var(--u))}
+  .hero{height:calc(608*var(--u));padding-top:calc(333*var(--u))}
+  .hero h1{font-size:calc(26*var(--u));line-height:calc(30*var(--u));white-space:normal}
+  .hero p{font-size:calc(17*var(--u));line-height:calc(27*var(--u));margin-top:calc(5*var(--u))}
+  .work{padding:44px 6.2% 24px}
+  .work h2{font-size:24px;margin-bottom:34px}
+  .grid{grid-template-columns:1fr;gap:10px;max-width:480px}
+  .cards,.split{grid-template-columns:1fr;grid-template-rows:none}
+  .cards>div{height:auto;padding:28px 12px 40px}
+  .cards svg{margin-bottom:14px}
+  .intro{height:auto;padding:150px 7% 40px;background-size:auto,auto calc(711*var(--u));background-image:linear-gradient(transparent 80px,#000 240px),url(images/hero.jpg)}
+  .intro h1{font-size:41px;line-height:49px}
+  .split>img{height:62.5vw}
+  .split>div{padding:56px 20px}
   .split .drums{order:1}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grid img{transition:none}}
