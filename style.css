@@ -75,7 +75,9 @@ footer{background:#000;text-align:center;font-size:14px;line-height:16px;padding
   .hero p{font-size:calc(17*var(--u));line-height:calc(27*var(--u));margin-top:calc(5*var(--u))}
   .work{padding:44px 6.2% 24px}
   .work h2{font-size:24px;margin-bottom:34px}
-  .grid{grid-template-columns:1fr;gap:10px;max-width:480px}
+  .grid{grid-template-columns:1fr;gap:32px;max-width:480px}
+  .credit{position:static;font-weight:300;gap:4px;padding:12px 4px 0;background:none;opacity:1;transform:none;transition:none}
+  .credit strong{font-size:19px;line-height:25px}
   .cards,.split{grid-template-columns:1fr;grid-template-rows:none}
   .cards>div{height:auto;padding:28px 12px 40px}
   .cards svg{margin-bottom:14px}
